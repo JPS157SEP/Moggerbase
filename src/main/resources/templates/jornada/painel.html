@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minha jornada')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <p class="sobrelinha mb-2">ÁREA DO ALUNO</p>
+    <h1 class="titulo-interno mb-2">MINHA JORNADA</h1>
+    <p class="text-secondary mb-4">Preencha o questionário, acompanhe a geração das propostas e consulte apenas os planos aprovados.</p>
+
+    <div class="alert alert-warning" th:if="${aluno == null}">
+        Seu acesso ainda não está ligado a um cadastro de aluno. Peça ao administrador para cadastrar o aluno usando o mesmo e-mail deste acesso.
+    </div>
+
+    <div th:if="${aluno != null}">
+        <div class="card card-escuro mb-4"><div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between gap-3"><div><span class="sobrelinha">ALUNO</span><h2 class="h3 mt-2 mb-1" th:text="${aluno.nome}">Nome</h2><p class="text-secondary mb-0" th:text="${'Objetivo: ' + aluno.objetivo}">Objetivo</p></div><div class="d-flex align-items-center"><a class="btn btn-claro" th:href="@{/questionario/aluno/{id}(id=${aluno.id})}" th:text="${questionario == null ? 'Iniciar questionário' : 'Atualizar questionário'}">Iniciar questionário</a></div></div></div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4"><div class="etapa-jornada concluida"><span>01</span><strong>Cadastro</strong><small>Concluído</small></div></div>
+            <div class="col-md-4"><div class="etapa-jornada" th:classappend="${questionario != null ? ' concluida' : ''}"><span>02</span><strong>Questionário</strong><small th:text="${questionario != null ? 'Concluído' : 'Pendente'}">Pendente</small></div></div>
+            <div class="col-md-4"><div class="etapa-jornada" th:classappend="${questionario != null and !planos.isEmpty() ? ' concluida' : ''}"><span>03</span><strong>Planos</strong><small th:text="${questionario != null and !planos.isEmpty() ? 'Em andamento' : 'Aguardando'}">Aguardando</small></div></div>
+        </div>
+
+        <div class="card card-escuro" th:if="${questionario != null}"><div class="card-body p-4"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><div><h2 class="h4 mb-1">Questionário e planos</h2><p class="text-secondary mb-0" th:text="${'Atualizado em ' + #temporals.format(questionario.dataAtualizacao, 'dd/MM/yyyy HH:mm')}">Data</p></div><a class="btn btn-outline-primary" th:href="@{/questionario/resumo/{id}(id=${questionario.id})}">Acompanhar jornada</a></div></div></div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

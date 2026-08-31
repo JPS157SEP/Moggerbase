@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Alunos')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <a class="link-secondary text-decoration-none" th:href="@{/cadastros}">← Voltar ao painel</a>
+            <h1 class="titulo-interno mt-3 mb-1">ALUNOS</h1>
+            <p class="text-secondary mb-0">Alunos atendidos pela plataforma e seus responsáveis legais.</p>
+        </div>
+        <a class="btn btn-claro" th:href="@{/aluno/form-inserir}">Novo aluno</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+    <div class="alert alert-danger" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+    <div class="card card-escuro">
+        <div class="card-body p-0">
+            <div class="table-responsive" th:if="${!alunos.isEmpty()}">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Aluno</th>
+                        <th>Telefone</th>
+                        <th>Nascimento</th>
+                        <th>Objetivo</th>
+                        <th>Responsável legal</th>
+                        <th>Status</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="aluno : ${alunos}">
+                        <td th:text="${aluno.id}">1</td>
+                        <td>
+                            <strong th:text="${aluno.nome}">Nome</strong>
+                            <small class="d-block text-secondary" th:text="${aluno.email}">E-mail</small>
+                        </td>
+                        <td th:text="${aluno.telefone}">Telefone</td>
+                        <td th:text="${#temporals.format(aluno.dataNascimento, 'dd/MM/yyyy')}">Data</td>
+                        <td th:text="${aluno.objetivo}">Objetivo</td>
+                        <td>
+                            <span th:if="${aluno.responsavelLegal != null}"
+                                  th:text="${aluno.responsavelLegal.nome}">Responsável</span>
+                            <span class="text-secondary" th:unless="${aluno.responsavelLegal != null}">Não se aplica</span>
+                        </td>
+                        <td>
+                            <span class="badge text-bg-light" th:if="${aluno.ativo}">Ativo</span>
+                            <span class="badge text-bg-secondary" th:unless="${aluno.ativo}">Inativo</span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary"
+                               th:href="@{/questionario/aluno/{id}(id=${aluno.id})}">Questionário</a>
+                            <a class="btn btn-sm btn-outline-primary"
+                               th:href="@{/aluno/form-alterar/{id}(id=${aluno.id})}">Alterar</a>
+                            <form class="d-inline" th:action="@{/aluno/excluir/{id}(id=${aluno.id})}" method="post"
+                                  onsubmit="return confirm('Deseja excluir este aluno?')">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="estado-vazio text-center p-5" th:if="${alunos.isEmpty()}">
+                <h2 class="h5">Nenhum aluno cadastrado</h2>
+                <p class="text-secondary mb-0">Clique em “Novo aluno” para começar.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

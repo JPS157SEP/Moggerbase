@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Questionários e planos')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="mb-4">
+        <a class="link-secondary text-decoration-none" th:href="@{/cadastros}">← Voltar ao painel</a>
+        <p class="sobrelinha mt-4 mb-2">JORNADA DO ALUNO</p>
+        <h1 class="titulo-interno mb-2">QUESTIONÁRIOS E PLANOS</h1>
+        <p class="text-secondary mb-0">Acompanhe o preenchimento e a geração das propostas para cada aluno.</p>
+    </div>
+
+    <div class="alert alert-success" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+    <div class="alert alert-danger" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+    <div class="card card-escuro"><div class="card-body p-0">
+        <div class="table-responsive" th:if="${!alunos.isEmpty()}">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Aluno</th><th>Objetivo</th><th>Questionário</th><th>Última atualização</th><th class="text-end">Ações</th></tr></thead>
+                <tbody><tr th:each="aluno : ${alunos}" th:with="questionario=${questionariosPorAluno[aluno.id]}">
+                    <td><strong th:text="${aluno.nome}">Aluno</strong><small class="d-block text-secondary" th:text="${aluno.email}">E-mail</small></td>
+                    <td th:text="${aluno.objetivo}">Objetivo</td>
+                    <td><span class="badge text-bg-success" th:if="${questionario != null}">Preenchido</span><span class="badge text-bg-secondary" th:unless="${questionario != null}">Pendente</span></td>
+                    <td><span th:if="${questionario != null}" th:text="${#temporals.format(questionario.dataAtualizacao, 'dd/MM/yyyy HH:mm')}">Data</span><span class="text-secondary" th:unless="${questionario != null}">—</span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/questionario/aluno/{id}(id=${aluno.id})}" th:text="${questionario == null ? 'Preencher' : 'Alterar'}">Preencher</a>
+                        <a class="btn btn-sm btn-claro" th:if="${questionario != null}" th:href="@{/questionario/resumo/{id}(id=${questionario.id})}">Ver jornada</a>
+                    </td>
+                </tr></tbody>
+            </table>
+        </div>
+        <div class="estado-vazio text-center p-5" th:if="${alunos.isEmpty()}"><h2 class="h5">Nenhum aluno disponível</h2><p class="text-secondary mb-0">Cadastre um aluno antes de iniciar o questionário.</p></div>
+    </div></div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

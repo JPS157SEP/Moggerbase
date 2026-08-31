@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Painel inicial')}"></head>
+<body class="pagina-preta d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow-1">
+    <section class="hero-home" aria-labelledby="titulo-principal">
+        <div class="container hero-conteudo">
+            <p class="sobrelinha mb-3">TREINO • NUTRIÇÃO • EVOLUÇÃO</p>
+            <h1 id="titulo-principal">PREPARE-SE<br>PARA SUAR</h1>
+            <p class="subtitulo-hero">Algo Grande Está Chegando</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a class="btn btn-claro btn-lg" th:href="@{/cadastros}"
+                   sec:authorize="hasRole('ADMINISTRADOR')">
+                    Abrir painel
+                </a>
+                <a class="btn btn-claro btn-lg" th:href="@{/minha-jornada}"
+                   sec:authorize="hasRole('USUARIO')">
+                    Minha jornada
+                </a>
+                <a class="btn btn-claro btn-lg" th:href="@{/profissional/fila}"
+                   sec:authorize="hasRole('PROFISSIONAL_SAUDE')">
+                    Abrir fila profissional
+                </a>
+                <a class="btn btn-claro btn-lg" th:href="@{/login}" sec:authorize="isAnonymous()">
+                    Entrar na plataforma
+                </a>
+                <a class="btn btn-contorno btn-lg" href="#plataforma">
+                    Conhecer a plataforma
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="plataforma" class="secao-plataforma py-5" aria-labelledby="titulo-fluxo">
+        <div class="container py-4">
+            <div class="row align-items-end g-4 mb-5">
+                <div class="col-lg-8">
+                    <p class="sobrelinha mb-2">MOGGER BASE</p>
+                    <h2 id="titulo-fluxo" class="titulo-secao mb-0">SUA EVOLUÇÃO<br>COMEÇA NA BASE</h2>
+                </div>
+                <div class="col-lg-4">
+                    <div class="total-usuarios">
+                        <span>USUÁRIOS CADASTRADOS</span>
+                        <strong th:text="${totalUsuarios}">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-3">
+                    <article class="card card-modulo h-100">
+                        <div class="card-body p-4">
+                            <span class="numero-modulo">01</span>
+                            <span class="icone-modulo"><i class="bi bi-person-plus"></i></span>
+                            <h3 class="h4 mt-4">GESTÃO</h3>
+                            <p class="mb-0">Gerencie alunos, profissionais de saúde e instituições parceiras.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <article class="card card-modulo h-100">
+                        <div class="card-body p-4">
+                            <span class="numero-modulo">02</span>
+                            <span class="icone-modulo"><i class="bi bi-ui-checks"></i></span>
+                            <h3 class="h4 mt-4">QUESTIONÁRIO</h3>
+                            <p class="mb-0">Coleta planejada de dados de saúde, rotina, limitações e objetivos.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <article class="card card-modulo h-100">
+                        <div class="card-body p-4">
+                            <span class="numero-modulo">03</span>
+                            <span class="icone-modulo"><i class="bi bi-stars"></i></span>
+                            <h3 class="h4 mt-4">IA E PLANO</h3>
+                            <p class="mb-0">Gere propostas personalizadas e encaminhe cada área ao especialista correto.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <article class="card card-modulo h-100">
+                        <div class="card-body p-4">
+                            <span class="numero-modulo">04</span>
+                            <span class="icone-modulo"><i class="bi bi-shield-check"></i></span>
+                            <h3 class="h4 mt-4">VALIDAÇÃO</h3>
+                            <p class="mb-0">Todo plano deverá passar pela análise de um profissional habilitado.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

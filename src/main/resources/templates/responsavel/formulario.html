@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${tituloFormulario})}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1"><div class="row justify-content-center"><div class="col-lg-8">
+    <a class="link-secondary text-decoration-none" th:href="@{/responsavel/listar}">← Voltar para responsáveis legais</a>
+    <h1 class="titulo-interno mt-3 mb-4" th:text="${tituloFormulario}">Cadastrar responsável legal</h1>
+    <form class="card card-escuro" th:action="@{/responsavel/salvar}" th:object="${responsavelLegal}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="card-body p-4 p-md-5"><div class="row g-4">
+            <div class="col-md-8"><label class="form-label" for="nome">Nome completo</label><input class="form-control" id="nome" th:field="*{nome}" maxlength="100" autocomplete="name" required autofocus><div class="invalid-feedback d-block" th:errors="*{nome}"></div></div>
+            <div class="col-md-4"><label class="form-label" for="cpf">CPF</label><input class="form-control cpf" id="cpf" th:field="*{cpf}" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" pattern="[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}" required><div class="invalid-feedback d-block" th:errors="*{cpf}"></div></div>
+            <div class="col-md-7"><label class="form-label" for="email">E-mail</label><input class="form-control" type="email" id="email" th:field="*{email}" maxlength="120" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required><div class="invalid-feedback d-block" th:errors="*{email}"></div></div>
+            <div class="col-md-5"><label class="form-label" for="telefone">Telefone</label><input class="form-control telefone" id="telefone" th:field="*{telefone}" maxlength="15" inputmode="numeric" autocomplete="tel" pattern="[(][0-9]{2}[)] [0-9]{4,5}-[0-9]{4}" placeholder="(00) 00000-0000" required><div class="invalid-feedback d-block" th:errors="*{telefone}"></div></div>
+            <div class="col-12"><label class="form-label" for="parentesco">Parentesco ou vínculo</label><input class="form-control" id="parentesco" th:field="*{parentesco}" maxlength="50" placeholder="Ex.: mãe, pai, tutor ou guardião" required><div class="invalid-feedback d-block" th:errors="*{parentesco}"></div></div>
+            <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ativo" th:field="*{ativo}"><label class="form-check-label" for="ativo">Responsável ativo</label></div></div>
+        </div></div>
+        <div class="card-footer rodape-formulario p-4 d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" th:href="@{/responsavel/listar}">Cancelar</a><button class="btn btn-claro" type="submit" th:text="${textoBotao}">Cadastrar</button></div>
+    </form>
+</div></div></main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

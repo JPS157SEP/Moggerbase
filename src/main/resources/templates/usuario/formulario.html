@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${tituloFormulario})}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="mb-4">
+                <a class="link-secondary text-decoration-none" th:href="@{/usuario/listar}">
+                    <i class="bi bi-arrow-left"></i>
+                    Voltar para a lista
+                </a>
+                <h1 class="titulo-interno mt-3" th:text="${tituloFormulario}">Cadastrar usuário</h1>
+                <p class="text-secondary">Preencha os dados pessoais, de contato e localização.</p>
+            </div>
+
+            <form class="card card-escuro" th:action="@{/usuario/salvar}" th:object="${usuario}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <h2 class="h5 border-bottom pb-2">Dados pessoais</h2>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label class="form-label" for="nome">Nome completo</label>
+                            <input class="form-control" th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                                   type="text" id="nome" th:field="*{nome}" maxlength="100"
+                                   autocomplete="name" required autofocus>
+                            <div class="invalid-feedback" th:errors="*{nome}"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="cpf">CPF</label>
+                            <input class="form-control cpf" th:classappend="${#fields.hasErrors('cpf')} ? 'is-invalid'"
+                                   type="text" id="cpf" th:field="*{cpf}" maxlength="14"
+                                   inputmode="numeric" pattern="[0-9]{3}[.][0-9]{3}[.][0-9]{3}-[0-9]{2}"
+                                   placeholder="000.000.000-00" required>
+                            <div class="invalid-feedback" th:errors="*{cpf}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="dataNascimento">Data de nascimento</label>
+                            <input class="form-control data-passada"
+                                   th:classappend="${#fields.hasErrors('dataNascimento')} ? 'is-invalid'"
+                                   type="date" id="dataNascimento" th:field="*{dataNascimento}" required>
+                            <div class="invalid-feedback" th:errors="*{dataNascimento}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="tipoUsuario">Tipo de usuário</label>
+                            <select class="form-select" th:classappend="${#fields.hasErrors('tipoUsuario')} ? 'is-invalid'"
+                                    id="tipoUsuario" th:field="*{tipoUsuario}" required>
+                                <option value="">Selecione</option>
+                                <option th:each="tipo : ${tiposUsuario}"
+                                        th:value="${tipo}"
+                                        th:text="${tipo.descricao}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{tipoUsuario}"></div>
+                        </div>
+
+                        <div class="col-12 mt-5">
+                            <h2 class="h5 border-bottom pb-2">Contato e localização</h2>
+                        </div>
+
+                        <div class="col-md-7">
+                            <label class="form-label" for="email">E-mail</label>
+                            <input class="form-control" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                                   type="email" id="email" th:field="*{email}" maxlength="120"
+                                   autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
+                            <div class="invalid-feedback" th:errors="*{email}"></div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="form-label" for="telefone">Telefone</label>
+                            <input class="form-control telefone"
+                                   th:classappend="${#fields.hasErrors('telefone')} ? 'is-invalid'"
+                                   type="text" id="telefone" th:field="*{telefone}" maxlength="15"
+                                   inputmode="numeric" autocomplete="tel"
+                                   pattern="[(][0-9]{2}[)] [0-9]{4,5}-[0-9]{4}"
+                                   placeholder="(00) 00000-0000" required>
+                            <div class="invalid-feedback" th:errors="*{telefone}"></div>
+                        </div>
+
+                        <div class="col-md-9">
+                            <label class="form-label" for="cidade">Cidade</label>
+                            <input class="form-control" th:classappend="${#fields.hasErrors('cidade')} ? 'is-invalid'"
+                                   type="text" id="cidade" th:field="*{cidade}" maxlength="80"
+                                   autocomplete="address-level2" required>
+                            <div class="invalid-feedback" th:errors="*{cidade}"></div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="estado">Estado</label>
+                            <input class="form-control text-uppercase estado"
+                                   th:classappend="${#fields.hasErrors('estado')} ? 'is-invalid'"
+                                   type="text" id="estado" th:field="*{estado}" minlength="2" maxlength="2"
+                                   pattern="[A-Za-z]{2}" autocomplete="address-level1" placeholder="SP" required>
+                            <div class="invalid-feedback" th:errors="*{estado}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="novaSenha"
+                                   th:text="${usuario.id == null ? 'Senha de acesso' : 'Nova senha'}">Senha de acesso</label>
+                            <input class="form-control"
+                                   th:classappend="${#fields.hasErrors('novaSenha')} ? 'is-invalid'"
+                                   type="password" id="novaSenha" th:field="*{novaSenha}"
+                                   minlength="8" maxlength="72" autocomplete="new-password"
+                                   th:required="${usuario.id == null}">
+                            <small class="ajuda-campo" th:if="${usuario.id != null}">
+                                Deixe em branco para manter a senha atual.
+                            </small>
+                            <div class="invalid-feedback" th:errors="*{novaSenha}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="ativo" th:field="*{ativo}">
+                                <label class="form-check-label" for="ativo">Usuário ativo</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer rodape-formulario p-4 d-flex justify-content-end gap-2">
+                    <a class="btn btn-outline-secondary" th:href="@{/usuario/listar}">Cancelar</a>
+                    <button class="btn btn-claro" type="submit">
+                        <i class="bi bi-check-circle"></i>
+                        <span th:text="${textoBotao}">Cadastrar</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
