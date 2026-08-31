@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Fila profissional')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div><p class="sobrelinha mb-2">VALIDAÇÃO HUMANA OBRIGATÓRIA</p><h1 class="titulo-interno mb-2">FILA PROFISSIONAL</h1><p class="text-secondary mb-0" th:text="${administrador ? 'Visão geral de todas as áreas para acompanhamento administrativo.' : profissional.area.descricao + ' · ' + profissional.nome + ' · ' + profissional.registro}">Área profissional</p></div>
+        <a class="btn btn-outline-secondary" th:if="${administrador}" th:href="@{/cadastros}">Voltar ao painel</a>
+    </div>
+
+    <div class="alert alert-info" th:if="${administrador}">O administrador acompanha a fila, mas não pode aprovar ou reprovar planos em nome de um profissional.</div>
+    <div class="alert alert-success" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+    <div class="alert alert-danger" th:if="${mensagemErro}" th:text="${mensagemErro}"></div>
+
+    <div class="estado-vazio card card-escuro text-center p-5" th:if="${planos.isEmpty()}"><i class="bi bi-check2-circle display-5"></i><h2 class="h5 mt-3">Nenhum plano aguardando análise</h2><p class="text-secondary mb-0">A fila desta área está atualizada.</p></div>
+
+    <div class="card card-escuro" th:unless="${planos.isEmpty()}"><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Prioridade</th><th>Aluno</th><th>Proposta</th><th>Área</th><th>Recebido em</th><th>Status</th><th class="text-end">Análise</th></tr></thead>
+        <tbody><tr th:each="plano : ${planos}">
+            <td><span class="badge text-bg-danger" th:if="${plano.prioridade.name() == 'ALTA'}">Alta</span><span class="badge text-bg-secondary" th:unless="${plano.prioridade.name() == 'ALTA'}">Normal</span></td>
+            <td><strong th:text="${plano.aluno.nome}">Aluno</strong><small class="d-block text-secondary" th:text="${plano.aluno.objetivo}">Objetivo</small></td>
+            <td th:text="${plano.titulo}">Proposta</td><td th:text="${plano.areaProfissional.descricao}">Área</td><td th:text="${#temporals.format(plano.dataGeracao, 'dd/MM/yyyy HH:mm')}">Data</td><td th:text="${plano.status.descricao}">Status</td>
+            <td class="text-end"><a class="btn btn-sm btn-claro" th:href="@{/profissional/plano/{id}(id=${plano.id})}">Abrir</a></td>
+        </tr></tbody>
+    </table></div></div></div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

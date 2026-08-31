@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrar')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1 d-flex align-items-center justify-content-center">
+    <section class="painel-login w-100" aria-labelledby="titulo-login">
+        <div class="mb-4">
+            <span class="sobrelinha">ACESSO SEGURO</span>
+            <h1 id="titulo-login" class="titulo-interno mt-2 mb-2">ENTRAR</h1>
+            <p class="text-secondary mb-0">Use seu e-mail e sua senha para acessar a plataforma.</p>
+        </div>
+
+        <div class="alert alert-danger" role="alert" th:if="${param.erro}">
+            E-mail ou senha inválidos. Verifique também se o usuário está ativo.
+        </div>
+        <div class="alert alert-success" role="alert" th:if="${param.saiu}">
+            Sessão encerrada com sucesso.
+        </div>
+
+        <form class="card card-escuro" th:action="@{/login}" method="post">
+            <div class="card-body p-4 p-md-5">
+                <div class="mb-4">
+                    <label class="form-label" for="email">E-mail</label>
+                    <input class="form-control" type="email" id="email" name="email"
+                           maxlength="120" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="senha">Senha</label>
+                    <input class="form-control" type="password" id="senha" name="senha"
+                           maxlength="72" autocomplete="current-password" required>
+                </div>
+
+                <button class="btn btn-claro w-100" type="submit">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Entrar
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

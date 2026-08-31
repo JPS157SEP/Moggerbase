@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Psicólogos')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5 flex-grow-1">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div><a class="link-secondary text-decoration-none" th:href="@{/cadastros}">← Voltar ao painel</a><h1 class="titulo-interno mt-3 mb-1">PSICÓLOGOS</h1><p class="text-secondary mb-0">Profissionais responsáveis pelo acompanhamento psicológico.</p></div>
+        <a class="btn btn-claro" th:href="@{/psicologo/form-inserir}">Novo psicólogo</a>
+    </div>
+    <div class="alert alert-success" th:if="${mensagemSucesso}" th:text="${mensagemSucesso}"></div>
+    <div class="card card-escuro"><div class="card-body p-0">
+        <div class="table-responsive" th:if="${!psicologos.isEmpty()}"><table class="table table-hover align-middle mb-0">
+            <thead><tr><th>ID</th><th>Psicólogo</th><th>CRP</th><th>Especialidade</th><th>Cidade</th><th>Status</th><th class="text-end">Ações</th></tr></thead>
+            <tbody><tr th:each="psicologo : ${psicologos}">
+                <td th:text="${psicologo.id}">1</td><td><strong th:text="${psicologo.nome}">Nome</strong><small class="d-block text-secondary" th:text="${psicologo.email}">E-mail</small></td>
+                <td th:text="${psicologo.crp}">CRP</td><td th:text="${psicologo.especialidade}">Especialidade</td><td th:text="${psicologo.cidade}">Cidade</td>
+                <td><span class="badge text-bg-light" th:if="${psicologo.ativo}">Ativo</span><span class="badge text-bg-secondary" th:unless="${psicologo.ativo}">Inativo</span></td>
+                <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" th:href="@{/psicologo/form-alterar/{id}(id=${psicologo.id})}">Alterar</a>
+                    <form class="d-inline" th:action="@{/psicologo/excluir/{id}(id=${psicologo.id})}" method="post" onsubmit="return confirm('Deseja excluir este psicólogo?')"><button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button></form></td>
+            </tr></tbody>
+        </table></div>
+        <div class="estado-vazio text-center p-5" th:if="${psicologos.isEmpty()}"><h2 class="h5">Nenhum psicólogo cadastrado</h2><p class="text-secondary mb-0">Clique em “Novo psicólogo” para começar.</p></div>
+    </div></div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer><div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,570 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-preta,
+.pagina-interna {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.barra-navegacao {
+    min-height: 108px;
+    background-color: #000000;
+    border-bottom: 1px solid #161616;
+}
+
+.logo-navbar {
+    width: 145px;
+    height: 88px;
+    object-fit: contain;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    padding: 10px 6px !important;
+    color: #d8d8d8;
+    font-size: 1.05rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: #ffffff;
+}
+
+.navbar-nav .nav-link::after {
+    position: absolute;
+    right: 6px;
+    bottom: 3px;
+    left: 6px;
+    height: 2px;
+    background-color: #ffffff;
+    content: "";
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+.usuario-logado {
+    max-width: 220px;
+    overflow: hidden;
+    color: #a8a8a8;
+    font-size: 0.82rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hero-home {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 108px);
+    background-image:
+        linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.96) 30%, rgba(0, 0, 0, 0.42) 63%, rgba(0, 0, 0, 0.12) 100%),
+        url("../images/hero-atleta.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-conteudo {
+    position: relative;
+    z-index: 1;
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+.sobrelinha {
+    color: #b8b8b8;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+}
+
+.hero-home h1 {
+    max-width: 950px;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(3.4rem, 7vw, 6.8rem);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 0.92;
+}
+
+.subtitulo-hero {
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: #e1e1e1;
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.btn-claro {
+    border: 1px solid #ffffff;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 700;
+}
+
+.btn-claro:hover,
+.btn-claro:focus {
+    border-color: #cfcfcf;
+    background-color: #cfcfcf;
+    color: #000000;
+}
+
+.btn-contorno {
+    border: 1px solid #ffffff;
+    border-radius: 0;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.btn-contorno:hover,
+.btn-contorno:focus {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.secao-plataforma {
+    border-top: 1px solid #1f1f1f;
+    background-color: #050505;
+}
+
+.titulo-secao,
+.titulo-interno {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 0.96;
+    text-transform: uppercase;
+}
+
+.titulo-secao {
+    font-size: clamp(2.4rem, 5vw, 4.7rem);
+}
+
+.titulo-interno {
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+.total-usuarios {
+    padding-left: 22px;
+    border-left: 2px solid #ffffff;
+}
+
+.total-usuarios span {
+    display: block;
+    color: #aaaaaa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.total-usuarios strong {
+    display: block;
+    margin-top: 6px;
+    color: #ffffff;
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.card-modulo,
+.card-escuro {
+    border: 1px solid #292929;
+    border-radius: 0;
+    background-color: #0d0d0d;
+    color: #ffffff;
+}
+
+.card-modulo {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-modulo:hover {
+    border-color: #ffffff;
+    transform: translateY(-4px);
+}
+
+.numero-modulo {
+    display: block;
+    margin-bottom: 34px;
+    color: #6c6c6c;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.icone-modulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    font-size: 1.35rem;
+}
+
+.card-modulo p {
+    color: #bdbdbd;
+}
+
+.menu-cadastros {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+}
+
+.cadastro-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 74px;
+    padding: 18px 22px;
+    border: 1px solid #2b2b2b;
+    border-radius: 12px;
+    background-color: #242529;
+    color: #d5d5d5;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cadastro-item:hover,
+.cadastro-item:focus {
+    border-color: #ffffff;
+    background-color: #303135;
+    color: #ffffff;
+}
+
+.cadastro-item small {
+    grid-column: 1;
+    margin-top: 5px;
+    color: #a8a8a8;
+    font-size: 0.85rem;
+}
+
+.cadastro-item > .bi-arrow-right {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.pagina-interna .text-secondary,
+.card-escuro .text-secondary {
+    color: #a8a8a8 !important;
+}
+
+.card-escuro .card-body,
+.card-escuro .card-footer {
+    background-color: #0d0d0d;
+    color: #ffffff;
+}
+
+.table {
+    --bs-table-bg: #0d0d0d;
+    --bs-table-color: #ffffff;
+    --bs-table-hover-bg: #181818;
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: #2b2b2b;
+}
+
+.table thead th {
+    padding: 16px;
+    border-bottom-color: #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 16px;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-border-color: #ffffff;
+    --bs-btn-hover-bg: #ffffff;
+    --bs-btn-hover-border-color: #ffffff;
+    --bs-btn-hover-color: #000000;
+}
+
+.btn-outline-primary,
+.btn-outline-danger,
+.btn-outline-secondary {
+    border-radius: 0;
+}
+
+.form-label {
+    color: #e6e6e6;
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #3b3b3b;
+    border-radius: 0;
+    background-color: #161616;
+    color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #ffffff;
+    background-color: #161616;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.1);
+}
+
+.form-control::placeholder {
+    color: #858585;
+}
+
+.ajuda-campo {
+    display: block;
+    margin-top: 7px;
+    color: #8d8d8d;
+    font-size: 0.8rem;
+}
+
+.form-select option {
+    background-color: #161616;
+    color: #ffffff;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.form-check-input {
+    border-color: #6b6b6b;
+    background-color: #252525;
+}
+
+.form-check-input:checked {
+    border-color: #ffffff;
+    background-color: #ffffff;
+}
+
+.rodape-formulario {
+    border-top: 1px solid #2b2b2b;
+}
+
+.link-secondary:hover,
+.link-secondary:focus {
+    color: #ffffff !important;
+}
+
+.estado-vazio {
+    color: #aaaaaa;
+}
+
+.questionario-etapa {
+    margin-bottom: 56px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #2b2b2b;
+}
+
+.cabecalho-etapa {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.cabecalho-etapa > span {
+    display: inline-flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.cabecalho-etapa h2 {
+    margin: 0 0 5px;
+    font-size: 1.35rem;
+}
+
+.cabecalho-etapa p {
+    margin: 0;
+    color: #9f9f9f;
+}
+
+.grade-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.opcao-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1px solid #353535;
+    background: #161616;
+    color: #e6e6e6;
+    cursor: pointer;
+}
+
+.opcao-check:hover,
+.opcao-check:focus-within {
+    border-color: #ffffff;
+}
+
+.destaque-consentimento {
+    min-height: 72px;
+}
+
+.rotulo-resumo {
+    color: #9f9f9f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.conteudo-plano,
+.painel-proposta {
+    padding: 22px;
+    border-left: 3px solid #ffffff;
+    background-color: #161616;
+}
+
+.texto-plano {
+    color: #dddddd;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.texto-revisao {
+    min-height: 420px;
+    line-height: 1.55;
+}
+
+.etapa-jornada {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 14px;
+    align-items: center;
+    min-height: 92px;
+    padding: 18px;
+    border: 1px solid #303030;
+    background-color: #101010;
+}
+
+.etapa-jornada > span {
+    grid-row: 1 / span 2;
+    color: #757575;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.etapa-jornada small {
+    color: #8e8e8e;
+}
+
+.etapa-jornada.concluida {
+    border-color: #ffffff;
+}
+
+.etapa-jornada.concluida > span,
+.etapa-jornada.concluida small {
+    color: #ffffff;
+}
+
+.lista-dados dt {
+    margin-top: 16px;
+    color: #8f8f8f;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.lista-dados dd {
+    margin: 4px 0 0;
+    color: #eeeeee;
+    white-space: pre-wrap;
+}
+
+.painel-login {
+    max-width: 520px;
+}
+
+.rodape {
+    border-top: 1px solid #1f1f1f;
+    background-color: #000000;
+    color: #9f9f9f;
+}
+
+.logo-rodape {
+    width: 110px;
+    height: 72px;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+@media (max-width: 991px) {
+    .barra-navegacao {
+        min-height: 90px;
+    }
+
+    .logo-navbar {
+        width: 120px;
+        height: 72px;
+    }
+
+    .navbar-collapse {
+        padding: 14px 0 20px;
+        background-color: #000000;
+    }
+
+    .hero-home {
+        min-height: calc(100vh - 90px);
+        background-image:
+            linear-gradient(90deg, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.82) 50%, rgba(0, 0, 0, 0.2) 100%),
+            url("../images/hero-atleta.png");
+        background-position: 64% center;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-home {
+        min-height: 640px;
+        background-position: 68% center;
+    }
+
+    .hero-conteudo {
+        padding-top: 52px;
+        padding-bottom: 52px;
+    }
+
+    .hero-home h1 {
+        font-size: 3.2rem;
+        letter-spacing: -2px;
+    }
+
+    .subtitulo-hero {
+        font-size: 1.15rem;
+    }
+
+    .btn-claro,
+    .btn-contorno {
+        width: 100%;
+    }
+}

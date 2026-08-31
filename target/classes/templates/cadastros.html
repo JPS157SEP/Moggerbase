@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Painel administrativo')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="mb-5">
+        <span class="sobrelinha">PAINEL ADMINISTRATIVO</span>
+        <h1 class="titulo-interno mt-2 mb-2">GERENCIAMENTO</h1>
+        <p class="text-secondary mb-0">Escolha o grupo de pessoas ou instituições que deseja administrar.</p>
+    </div>
+
+    <div class="menu-cadastros">
+        <a class="cadastro-item" th:href="@{/usuario/listar}">
+            <span><i class="bi bi-person-gear"></i> Usuários e acessos</span>
+            <small>Gerencie credenciais, perfis e situação dos usuários</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/aluno/listar}">
+            <span><i class="bi bi-person"></i> Alunos</span>
+            <small>Consulte os alunos e vincule responsáveis aos menores de idade</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/questionario/listar}">
+            <span><i class="bi bi-ui-checks"></i> Questionários e planos</span>
+            <small>Acompanhe os dados dos alunos, propostas automáticas e validações</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/profissional/fila}">
+            <span><i class="bi bi-clipboard2-check"></i> Fila de validação profissional</span>
+            <small>Acompanhe propostas aguardando análise dos especialistas</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/personal/listar}">
+            <span><i class="bi bi-person-arms-up"></i> Educadores físicos</span>
+            <small>Gerencie profissionais e seus registros CREF</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/nutricionista/listar}">
+            <span><i class="bi bi-clipboard2-heart"></i> Nutricionistas</span>
+            <small>Gerencie profissionais e seus registros CRN</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/psicologo/listar}">
+            <span><i class="bi bi-chat-heart"></i> Psicólogos</span>
+            <small>Gerencie profissionais e seus registros CRP</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/fisioterapeuta/listar}">
+            <span><i class="bi bi-bandaid"></i> Fisioterapeutas</span>
+            <small>Gerencie profissionais e seus registros CREFITO</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/responsavel/listar}">
+            <span><i class="bi bi-people"></i> Responsáveis legais</span>
+            <small>Gerencie os responsáveis que podem ser vinculados aos alunos menores</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+        <a class="cadastro-item" th:href="@{/parceiro/listar}">
+            <span><i class="bi bi-buildings"></i> Instituições parceiras</span>
+            <small>Hospitais, clínicas de fisioterapia e centros de reabilitação</small>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

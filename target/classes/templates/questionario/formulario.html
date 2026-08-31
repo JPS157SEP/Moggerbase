@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Questionário do aluno')}"></head>
+<body class="pagina-interna d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="row justify-content-center"><div class="col-xl-10">
+        <a class="link-secondary text-decoration-none" th:href="${administrador ? '/questionario/listar' : '/minha-jornada'}">← Voltar</a>
+        <p class="sobrelinha mt-4 mb-2">DADOS PARA PERSONALIZAÇÃO</p>
+        <h1 class="titulo-interno mb-2">QUESTIONÁRIO DO ALUNO</h1>
+        <p class="text-secondary mb-4">Responda com informações verdadeiras. Os dados serão usados para criar propostas que ainda passarão pela avaliação dos profissionais.</p>
+
+        <div class="alert alert-info" role="status">
+            <strong th:text="${aluno.nome}">Aluno</strong> · <span th:text="${aluno.objetivo}">Objetivo</span>
+        </div>
+
+        <form class="card card-escuro" th:action="@{/questionario/salvar}" th:object="${questionario}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" name="alunoId" th:value="${aluno.id}">
+            <div class="card-body p-4 p-lg-5">
+                <section class="questionario-etapa" aria-labelledby="etapa-atividade">
+                    <div class="cabecalho-etapa"><span>01</span><div><h2 id="etapa-atividade">Atividade e rotina</h2><p>Disponibilidade, experiência e local de prática.</p></div></div>
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="form-label" for="nivelAtividade">Nível atual</label><select class="form-select" id="nivelAtividade" th:field="*{nivelAtividade}" required><option value="">Selecione</option><option th:each="nivel : ${niveisAtividade}" th:value="${nivel}" th:text="${nivel.descricao}"></option></select><div class="invalid-feedback d-block" th:errors="*{nivelAtividade}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="localTreino">Local preferido</label><select class="form-select" id="localTreino" th:field="*{localTreino}" required><option value="">Selecione</option><option th:each="local : ${locaisTreino}" th:value="${local}" th:text="${local.descricao}"></option></select><div class="invalid-feedback d-block" th:errors="*{localTreino}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="diasTreino">Dias disponíveis por semana</label><input class="form-control" type="number" id="diasTreino" th:field="*{diasTreino}" min="1" max="7" required><div class="invalid-feedback d-block" th:errors="*{diasTreino}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="minutosPorTreino">Minutos disponíveis por sessão</label><input class="form-control" type="number" id="minutosPorTreino" th:field="*{minutosPorTreino}" min="15" max="180" step="5" required><div class="invalid-feedback d-block" th:errors="*{minutosPorTreino}"></div></div>
+                        <div class="col-12"><label class="form-label" for="equipamentosDisponiveis">Equipamentos disponíveis</label><textarea class="form-control" id="equipamentosDisponiveis" th:field="*{equipamentosDisponiveis}" maxlength="500" rows="2" placeholder="Ex.: halteres, elásticos, esteira ou nenhum equipamento"></textarea><div class="invalid-feedback d-block" th:errors="*{equipamentosDisponiveis}"></div></div>
+                    </div>
+                </section>
+
+                <section class="questionario-etapa" aria-labelledby="etapa-alimentacao">
+                    <div class="cabecalho-etapa"><span>02</span><div><h2 id="etapa-alimentacao">Alimentação e recuperação</h2><p>Hábitos gerais para orientar a análise nutricional.</p></div></div>
+                    <div class="row g-4">
+                        <div class="col-md-4"><label class="form-label" for="horasSono">Horas de sono por noite</label><input class="form-control" type="number" id="horasSono" th:field="*{horasSono}" min="1" max="14" required><div class="invalid-feedback d-block" th:errors="*{horasSono}"></div></div>
+                        <div class="col-md-4"><label class="form-label" for="aguaLitros">Água por dia (litros)</label><input class="form-control" type="number" id="aguaLitros" th:field="*{aguaLitros}" min="0.5" max="10" step="0.1" required><div class="invalid-feedback d-block" th:errors="*{aguaLitros}"></div></div>
+                        <div class="col-md-4"><label class="form-label" for="refeicoesPorDia">Refeições por dia</label><input class="form-control" type="number" id="refeicoesPorDia" th:field="*{refeicoesPorDia}" min="1" max="10" required><div class="invalid-feedback d-block" th:errors="*{refeicoesPorDia}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="restricoesAlimentares">Alergias ou restrições alimentares</label><textarea class="form-control" id="restricoesAlimentares" th:field="*{restricoesAlimentares}" maxlength="1000" rows="3" placeholder="Informe alergias, intolerâncias ou restrições médicas"></textarea><div class="invalid-feedback d-block" th:errors="*{restricoesAlimentares}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="preferenciasAlimentares">Preferências alimentares</label><textarea class="form-control" id="preferenciasAlimentares" th:field="*{preferenciasAlimentares}" maxlength="1000" rows="3" placeholder="Ex.: vegetariana, alimentos preferidos ou evitados"></textarea><div class="invalid-feedback d-block" th:errors="*{preferenciasAlimentares}"></div></div>
+                    </div>
+                </section>
+
+                <section class="questionario-etapa" aria-labelledby="etapa-saude">
+                    <div class="cabecalho-etapa"><span>03</span><div><h2 id="etapa-saude">Saúde e limitações</h2><p>Marque tudo o que se aplica. Sinalizações clínicas recebem prioridade profissional.</p></div></div>
+                    <div class="alert alert-warning d-none" id="avisoPrioridade" role="status">Este caso será sinalizado como prioridade e poderá exigir avaliação ou autorização médica complementar.</div>
+                    <fieldset><legend class="form-label">Condições informadas</legend><div class="grade-opcoes">
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{emReabilitacao}"> Em reabilitação</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{condicaoCardiaca}"> Condição cardíaca</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{hipertensao}"> Hipertensão</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{diabetes}"> Diabetes</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{sequelaNeurologica}"> Sequela neurológica</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico" type="checkbox" th:field="*{gestante}"> Gestação</label>
+                    </div></fieldset>
+                    <fieldset class="mt-4"><legend class="form-label">Deficiências ou necessidades de acessibilidade</legend><div class="grade-opcoes">
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico sinal-deficiencia" type="checkbox" th:field="*{deficienciaVisual}"> Visual</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico sinal-deficiencia" type="checkbox" th:field="*{deficienciaAuditiva}"> Auditiva</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico sinal-deficiencia" type="checkbox" th:field="*{deficienciaMotora}"> Motora</label>
+                        <label class="opcao-check"><input class="form-check-input sinal-clinico sinal-deficiencia" type="checkbox" th:field="*{deficienciaIntelectual}"> Intelectual</label>
+                    </div></fieldset>
+                    <div class="mt-4 d-none" id="detalhesAcessibilidade">
+                        <label class="form-label" for="recursoAcessibilidade">Recurso preferido para usar a plataforma</label>
+                        <select class="form-select" id="recursoAcessibilidade" th:field="*{recursoAcessibilidade}"><option value="">Selecione</option><option th:each="recurso : ${recursosAcessibilidade}" th:value="${recurso}" th:text="${recurso.descricao}"></option></select>
+                        <div class="invalid-feedback d-block" th:errors="*{recursoAcessibilidade}"></div>
+                    </div>
+                    <div class="row g-4 mt-1">
+                        <div class="col-12"><label class="form-label" for="condicoesClinicas">Condições clínicas, diagnósticos ou orientações médicas</label><textarea class="form-control" id="condicoesClinicas" th:field="*{condicoesClinicas}" maxlength="1500" rows="3"></textarea><div class="invalid-feedback d-block" th:errors="*{condicoesClinicas}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="medicamentos">Medicamentos em uso</label><textarea class="form-control" id="medicamentos" th:field="*{medicamentos}" maxlength="1000" rows="3"></textarea><div class="invalid-feedback d-block" th:errors="*{medicamentos}"></div></div>
+                        <div class="col-md-6"><label class="form-label" for="historicoLesoes">Lesões, cirurgias ou dores recorrentes</label><textarea class="form-control" id="historicoLesoes" th:field="*{historicoLesoes}" maxlength="1000" rows="3"></textarea><div class="invalid-feedback d-block" th:errors="*{historicoLesoes}"></div></div>
+                        <div class="col-12"><label class="form-label" for="limitacoes">Limitações físicas ou sensoriais importantes</label><textarea class="form-control" id="limitacoes" th:field="*{limitacoes}" maxlength="1500" rows="3"></textarea><div class="invalid-feedback d-block" th:errors="*{limitacoes}"></div></div>
+                    </div>
+                </section>
+
+                <section class="questionario-etapa" aria-labelledby="etapa-bem-estar">
+                    <div class="cabecalho-etapa"><span>04</span><div><h2 id="etapa-bem-estar">Bem-estar e apoio</h2><p>Informações gerais para o profissional de psicologia.</p></div></div>
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="form-label" for="nivelEstresse">Nível de estresse percebido</label><select class="form-select" id="nivelEstresse" th:field="*{nivelEstresse}" required><option value="">Selecione</option><option th:each="nivel : ${niveisEstresse}" th:value="${nivel}" th:text="${nivel.descricao}"></option></select><div class="invalid-feedback d-block" th:errors="*{nivelEstresse}"></div></div>
+                        <div class="col-md-6 d-flex align-items-end"><label class="opcao-check w-100"><input class="form-check-input" type="checkbox" th:field="*{buscaApoioPsicologico}"> Desejo apoio psicológico para alcançar meus objetivos</label></div>
+                        <div class="col-12"><label class="form-label" for="observacoes">Outras informações importantes</label><textarea class="form-control" id="observacoes" th:field="*{observacoes}" maxlength="1500" rows="4"></textarea><div class="invalid-feedback d-block" th:errors="*{observacoes}"></div></div>
+                    </div>
+                </section>
+
+                <section class="questionario-etapa mb-0" aria-labelledby="etapa-consentimento">
+                    <div class="cabecalho-etapa"><span>05</span><div><h2 id="etapa-consentimento">Consentimento</h2><p>Confirmação necessária para o tratamento dos dados de saúde.</p></div></div>
+                    <label class="opcao-check destaque-consentimento"><input class="form-check-input" type="checkbox" th:field="*{consentimentoDados}" required> Confirmo que as informações são verdadeiras e autorizo seu uso para personalização e validação profissional, conforme a finalidade da plataforma.</label>
+                    <div class="invalid-feedback d-block" th:errors="*{consentimentoDados}"></div>
+                </section>
+            </div>
+            <div class="card-footer rodape-formulario p-4 d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <a class="btn btn-outline-secondary" th:href="${administrador ? '/questionario/listar' : '/minha-jornada'}">Cancelar</a>
+                <button class="btn btn-claro" type="submit"><i class="bi bi-shield-check"></i> Salvar questionário</button>
+            </div>
+        </form>
+    </div></div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/questionario.js}"></script>
+</body>
+</html>
